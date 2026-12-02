@@ -1,0 +1,29 @@
+# Example workflow for YOUR project (not used by the Tombstone repo itself).
+# Copy it to .github/workflows/tombstone.yml in the repository you want to guard.
+#
+# Before using it, replace YOUR-GITHUB-USER/YOUR-REPO with the location of Tombstone
+# (it is not published on PyPI yet).
+
+name: Tombstone
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Tombstone
+        run: pip install "git+https://github.com/YOUR-GITHUB-USER/YOUR-REPO.git"
+      - name: Look for removable dead code
+        # Exits 1 when SAFE dead code or zombie packages are found.
+        # Remove --fail-on-safe to report without failing the build.
+        run: tombstone scan . --fail-on-safe

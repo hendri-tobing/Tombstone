@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tombstone-exorcist"
+version = "0.2.0"
+description = "Gothic terminal code exorcist: dead code and zombie dependency removal with zero-regression safety, driven by Kiro specs, steering and hooks."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = [
+    "rich>=13.0.0",
+    "typer>=0.9.0",
+    "textual>=0.50.0",
+    "pytest>=7.0.0",
+]
+
+[project.scripts]
+tombstone = "tombstone.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tombstone"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

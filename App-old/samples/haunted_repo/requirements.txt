@@ -1,0 +1,6 @@
+# Active dependencies
+pytest>=7.0.0
+
+# 🧟 Ghost Dependency: installed 2 years ago, 0 imports in codebase
+# Real package that nothing imports (made-up names can be claimed on PyPI by anyone).
+pycryptodome==3.20.0

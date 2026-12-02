@@ -1,0 +1,35 @@
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environments
+.venv/
+env/
+venv/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Build
+dist/
+build/
+*.egg-info/
+node_modules/
+
+# CRITICAL: the .kiro directory (specs, steering, hooks) MUST stay tracked.
+# Do NOT ignore .kiro/. Only generated snapshots inside it are ignored.
+.kiro/cemetery/snapshots/

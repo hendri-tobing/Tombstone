@@ -1,0 +1,12 @@
+{
+  "name": "haunted-frontend",
+  "version": "1.0.0",
+  "dependencies": {
+    "express": "^4.18.2",
+    "left-pad": "^1.3.0",
+    "lodash.template": "^4.5.0"
+  },
+  "devDependencies": {
+    "eslint": "^8.0.0"
+  }
+}
